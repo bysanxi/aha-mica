@@ -10,7 +10,7 @@
 
 从 [README](../../README.zh-CN.md) 构建并启动。可执行 JAR 内置以下配置。
 
-- `EVENT_DB_SCHEMA` 默认是 `hisi_gids_eventuate`。`EVENT_DB_URL` 覆盖 JDBC 地址，默认使用本机 MySQL 和这个数据库名。自定义 JDBC 地址时，schema 也应指向消息表所在的数据库。
+- `EVENT_DB_SCHEMA` 默认是 `et_mica`。`EVENT_DB_URL` 覆盖 JDBC 地址，默认使用本机 MySQL 和这个数据库名。自定义 JDBC 地址时，schema 也应指向消息表所在的数据库。
 - `EVENT_DB_USER` 和 `EVENT_DB_PASSWORD` 指定 CDC 的数据库账号。轮询模式需要读取 `message` 表并更新 `published` 字段。
 - `EVENT_REDIS_SERVERS` 默认是 `localhost:6379`。启用 Redis 认证时设置 `EVENT_REDIS_PASSWORD`。`eventuate.redis.partitions` 默认是 `2`，订阅方需使用相同的 Redis 实例和分区数。
 - `spring.profiles.active` 默认是 `Redis,EventuatePolling`。切换组合时，选择一种传输和所需的读取模式。

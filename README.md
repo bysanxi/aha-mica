@@ -50,7 +50,7 @@ Check that Maven reports JDK 21. The `install` phase puts the parent POM and mod
 
 ### Run the MySQL and Redis example
 
-1. Set up a MySQL instance and a Redis instance with Streams support. Create the `hisi_gids_eventuate` development database and run the schema script in that database. The script's `message` table expects application-generated message IDs. [MySQL schema script](db/mysql/schema.sql)
+1. Set up a MySQL instance and a Redis instance with Streams support. Create the `et_mica` development database and run the schema script in that database. The script's `message` table expects application-generated message IDs. [MySQL schema script](db/mysql/schema.sql)
 2. Configure the database and Redis connections in PowerShell. By default CDC connects to MySQL and Redis on localhost. The CDC database user needs read and update access to the outbox table.
 
 ```powershell
@@ -67,12 +67,12 @@ java -jar et-event-cdc-service/target/et-event-cdc-service-1.0.0-exec.jar
 This example uses the MySQL and Redis Streams instances set up above. Put the applicable connection settings in your application's `application.properties`.
 
 ```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/hisi_gids_eventuate?serverTimezone=UTC
+spring.datasource.url=jdbc:mysql://localhost:3306/et_mica?serverTimezone=UTC
 spring.datasource.username=eventuate
 spring.datasource.password=${EVENT_DB_PASSWORD}
 spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
 
-eventuate.database.schema=hisi_gids_eventuate
+eventuate.database.schema=et_mica
 eventuate.redis.servers=localhost:6379
 eventuate.redis.partitions=2
 ```

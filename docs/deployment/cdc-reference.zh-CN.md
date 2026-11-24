@@ -29,7 +29,7 @@
 
 设置 `type=mysql-binlog`，并提供 `cdcDbUserName`、`cdcDbPassword`、`mySqlBinlogClientUniqueId` 和 `readOldDebeziumDbOffsetStorageTopic`。新 Reader 把最后一项设为 `false`。默认 Reader 分别从 `eventuatelocal.cdc.db.user.name`、`eventuatelocal.cdc.db.password`、`eventuatelocal.cdc.mysql.binlog.client.unique.id` 和 `eventuatelocal.cdc.read.old.debezium.db.offset.storage.topic` 读取这些值。
 
-`offsetStoreKey` 指定偏移量记录的键，缺省时使用 Reader 名称。默认 Reader 用 `eventuatelocal.cdc.offset.store.key` 覆盖。独立 CDC 服务使用 JDBC 的 `offset_store` 表。当前 MySQL Reader 在 `hisi_gids_eventuate` 中创建偏移量存储对象，`monitoringSchema` 则选择监控所用的 schema，源表的 schema 由 Pipeline 决定。启动日志 Reader 前需准备相应的 schema。[MySQL Reader 工厂](../../et-event-cdc-connector-unified/src/main/java/cool/et/mica/event/cdc/connector/unified/pipeline/dblog/mysqlbinlog/factory/MySqlBinlogCdcPipelineReaderFactory.java) · [JDBC 偏移量存储](../../et-event-cdc-connector/src/main/java/cool/et/mica/event/cdc/connector/JdbcOffsetStore.java)
+`offsetStoreKey` 指定偏移量记录的键，缺省时使用 Reader 名称。默认 Reader 用 `eventuatelocal.cdc.offset.store.key` 覆盖。独立 CDC 服务使用 JDBC 的 `offset_store` 表。当前 MySQL Reader 在 `et_mica` 中创建偏移量存储对象，`monitoringSchema` 则选择监控所用的 schema，源表的 schema 由 Pipeline 决定。启动日志 Reader 前需准备相应的 schema。[MySQL Reader 工厂](../../et-event-cdc-connector-unified/src/main/java/cool/et/mica/event/cdc/connector/unified/pipeline/dblog/mysqlbinlog/factory/MySqlBinlogCdcPipelineReaderFactory.java) · [JDBC 偏移量存储](../../et-event-cdc-connector/src/main/java/cool/et/mica/event/cdc/connector/JdbcOffsetStore.java)
 
 ### PostgreSQL WAL
 

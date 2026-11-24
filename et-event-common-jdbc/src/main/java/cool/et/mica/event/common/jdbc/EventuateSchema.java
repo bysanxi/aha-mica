@@ -3,7 +3,7 @@ package cool.et.mica.event.common.jdbc;
 import org.apache.commons.lang3.StringUtils;
 
 public class EventuateSchema {
-    public static final String DEFAULT_SCHEMA = "hisi_gids_eventuate";
+    public static final String DEFAULT_SCHEMA = "et_mica";
     public static final String EMPTY_SCHEMA = "none";
 
     private final String eventuateDatabaseSchema;

@@ -50,7 +50,7 @@ mvn clean install
 
 ### 运行 MySQL + Redis 示例
 
-1. 准备 MySQL 和支持 Streams 的 Redis 实例。创建开发数据库 `hisi_gids_eventuate`，在该数据库中执行 [MySQL 建表脚本](db/mysql/schema.sql)。脚本中的 `message` 表使用应用生成的消息 ID，这套示例的业务应用沿用该模式。
+1. 准备 MySQL 和支持 Streams 的 Redis 实例。创建开发数据库 `et_mica`，在该数据库中执行 [MySQL 建表脚本](db/mysql/schema.sql)。脚本中的 `message` 表使用应用生成的消息 ID，这套示例的业务应用沿用该模式。
 2. 配置数据库和 Redis 连接。CDC 默认连接本机 MySQL 和 Redis。数据库账号需能读取和更新发件箱表。
 
 ```powershell
@@ -67,12 +67,12 @@ java -jar et-event-cdc-service/target/et-event-cdc-service-1.0.0-exec.jar
 以下示例在 Spring Boot 应用中使用上一节准备的 MySQL 和 Redis Streams。在应用的 `application.properties` 中填入实际连接参数：
 
 ```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/hisi_gids_eventuate?serverTimezone=UTC
+spring.datasource.url=jdbc:mysql://localhost:3306/et_mica?serverTimezone=UTC
 spring.datasource.username=eventuate
 spring.datasource.password=${EVENT_DB_PASSWORD}
 spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
 
-eventuate.database.schema=hisi_gids_eventuate
+eventuate.database.schema=et_mica
 eventuate.redis.servers=localhost:6379
 eventuate.redis.partitions=2
 ```

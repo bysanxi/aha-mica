@@ -10,7 +10,7 @@ Look up exact properties in the [configuration reference](cdc-reference.md). For
 
 The executable JAR contains the following defaults. Build and start it using the [README](../../README.md).
 
-- `EVENT_DB_SCHEMA` defaults to `hisi_gids_eventuate`. `EVENT_DB_URL` overrides the JDBC URL, which defaults to MySQL on localhost using that database name. When overriding the URL, set the schema to the database containing the outbox table.
+- `EVENT_DB_SCHEMA` defaults to `et_mica`. `EVENT_DB_URL` overrides the JDBC URL, which defaults to MySQL on localhost using that database name. When overriding the URL, set the schema to the database containing the outbox table.
 - `EVENT_DB_USER` and `EVENT_DB_PASSWORD` supply the CDC database credentials. The polling reader needs to read `message` and update its `published` column.
 - `EVENT_REDIS_SERVERS` defaults to `localhost:6379`. Set `EVENT_REDIS_PASSWORD` when Redis requires authentication. `eventuate.redis.partitions` defaults to `2`. Configure subscribers with the same Redis instance and partition count.
 - `spring.profiles.active` defaults to `Redis,EventuatePolling`. Select one transport and the desired reader mode when changing the setup.
