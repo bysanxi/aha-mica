@@ -1,0 +1,53 @@
+package cool.et.mica.event.cdc.connector.unified.pipeline.dblog.common.properties;
+
+import cool.et.mica.event.cdc.connector.unified.pipeline.common.properties.CdcPipelineReaderProperties;
+import cool.et.mica.event.common.jdbc.EventuateSchema;
+
+public abstract class CommonDbLogCdcPipelineReaderProperties extends CdcPipelineReaderProperties {
+    private String offsetStorageTopicName = "offset.storage.topic";
+    private Integer binlogConnectionTimeoutInMilliseconds = 5000;
+    private Integer maxAttemptsForBinlogConnection = 100;
+    private Long replicationLagMeasuringIntervalInMilliseconds = 10000L;
+    private String monitoringSchema = EventuateSchema.DEFAULT_SCHEMA;
+
+    public String getOffsetStorageTopicName() {
+        return offsetStorageTopicName;
+    }
+
+    public void setOffsetStorageTopicName(String offsetStorageTopicName) {
+        this.offsetStorageTopicName = offsetStorageTopicName;
+    }
+
+    public Integer getBinlogConnectionTimeoutInMilliseconds() {
+        return binlogConnectionTimeoutInMilliseconds;
+    }
+
+    public void setBinlogConnectionTimeoutInMilliseconds(Integer binlogConnectionTimeoutInMilliseconds) {
+        this.binlogConnectionTimeoutInMilliseconds = binlogConnectionTimeoutInMilliseconds;
+    }
+
+    public Integer getMaxAttemptsForBinlogConnection() {
+        return maxAttemptsForBinlogConnection;
+    }
+
+    public void setMaxAttemptsForBinlogConnection(Integer maxAttemptsForBinlogConnection) {
+        this.maxAttemptsForBinlogConnection = maxAttemptsForBinlogConnection;
+    }
+
+    public Long getReplicationLagMeasuringIntervalInMilliseconds() {
+        return replicationLagMeasuringIntervalInMilliseconds;
+    }
+
+    public void setReplicationLagMeasuringIntervalInMilliseconds(Long replicationLagMeasuringIntervalInMilliseconds) {
+        this.replicationLagMeasuringIntervalInMilliseconds = replicationLagMeasuringIntervalInMilliseconds;
+    }
+
+    public String getMonitoringSchema() {
+        return monitoringSchema;
+    }
+
+    public void setMonitoringSchema(String monitoringSchema) {
+        this.monitoringSchema = monitoringSchema;
+    }
+}
+

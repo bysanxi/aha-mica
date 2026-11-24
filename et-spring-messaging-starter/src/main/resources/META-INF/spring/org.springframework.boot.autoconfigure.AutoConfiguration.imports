@@ -1,0 +1,3 @@
+cool.et.mica.spring.messaging.autoconfigure.EventuateTramRabbitMQMessageConsumerAutoConfiguration
+cool.et.mica.spring.messaging.autoconfigure.EventuateTramActiveMQMessageConsumerAutoConfiguration
+cool.et.mica.spring.messaging.autoconfigure.TramMessageProducerJdbcAutoConfiguration
