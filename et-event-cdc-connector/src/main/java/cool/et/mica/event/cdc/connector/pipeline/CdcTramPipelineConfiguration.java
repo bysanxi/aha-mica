@@ -4,7 +4,6 @@ import cool.et.mica.event.cdc.connector.configuration.MessageTableChangesToDesti
 import cool.et.mica.event.cdc.connector.unified.pipeline.CdcMessageCleanerConfigurator;
 import cool.et.mica.event.cdc.connector.unified.pipeline.PipelineConfigPropertiesProvider;
 import cool.et.mica.event.cdc.connector.unified.pipeline.UnifiedCdcConfigurator;
-import cool.et.mica.event.cdc.connector.unified.pipeline.common.configuration.CdcDataPublisherConfiguration;
 import cool.et.mica.event.cdc.connector.unified.pipeline.common.configuration.CdcDefaultPipelinePropertiesConfiguration;
 import cool.et.mica.event.cdc.connector.unified.pipeline.common.configuration.CdcPipelineFactoryConfiguration;
 import cool.et.mica.event.cdc.connector.unified.pipeline.common.factory.CdcPipelineReaderFactory;

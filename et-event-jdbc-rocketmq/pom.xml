@@ -23,10 +23,6 @@
         </dependency>
         <dependency>
             <groupId>cool.et.mica</groupId>
-            <artifactId>et-event-consumer-rocketmq</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>cool.et.mica</groupId>
             <artifactId>et-spring-consumer-rocketmq</artifactId>
             <version>${project.version}</version>
             <scope>compile</scope>

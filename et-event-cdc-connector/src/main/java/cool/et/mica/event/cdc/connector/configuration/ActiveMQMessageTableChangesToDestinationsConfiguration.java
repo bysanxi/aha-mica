@@ -1,7 +1,7 @@
 package cool.et.mica.event.cdc.connector.configuration;
 
 import cool.et.mica.event.cdc.local.common.PublishingFilter;
-import cool.et.mica.event.cdc.producer.wrappers.DataProducerFactory;
+import cool.et.mica.event.cdc.local.common.DataProducerFactory;
 import cool.et.mica.event.cdc.producer.wrappers.EventuateActiveMQDataProducerWrapper;
 import cool.et.messaging.activemq.spring.common.EventuateActiveMQCommonConfiguration;
 import cool.et.messaging.activemq.spring.common.EventuateActiveMQConfigurationProperties;

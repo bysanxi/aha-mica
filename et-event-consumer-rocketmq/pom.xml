@@ -14,8 +14,8 @@
 
     <dependencies>
         <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter</artifactId>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
         </dependency>
         <dependency>
             <groupId>cool.et.mica</groupId>
@@ -27,11 +27,11 @@
         </dependency>
         <dependency>
             <groupId>cool.et.mica</groupId>
-            <artifactId>et-spring-consumer-common</artifactId>
+            <artifactId>et-event-consumer-common</artifactId>
         </dependency>
         <dependency>
             <groupId>cool.et.mica</groupId>
-            <artifactId>et-messaging-rocketmq-spring-consumer</artifactId>
+            <artifactId>et-messaging-rocketmq-consumer</artifactId>
             <version>${project.version}</version>
         </dependency>
     </dependencies>

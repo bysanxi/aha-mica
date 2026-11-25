@@ -22,5 +22,9 @@
             <groupId>jakarta.annotation</groupId>
             <artifactId>jakarta.annotation-api</artifactId>
         </dependency>
+        <dependency>
+            <groupId>cool.et.mica</groupId>
+            <artifactId>et-event-common-json-mapper</artifactId>
+        </dependency>
     </dependencies>
 </project>

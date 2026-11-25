@@ -1,8 +1,6 @@
 package cool.et.mica.event.cdc.local.common;
 
 import cool.et.mica.event.cdc.local.common.exception.EventuateLocalPublishingException;
-import cool.et.mica.event.cdc.producer.wrappers.DataProducer;
-import cool.et.mica.event.cdc.producer.wrappers.DataProducerFactory;
 import cool.et.mica.event.local.BinLogEvent;
 import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.DistributionSummary;

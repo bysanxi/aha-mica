@@ -29,10 +29,5 @@
             <artifactId>et-event-consumer-activemq</artifactId>
             <scope>provided</scope>
         </dependency>
-        <dependency>
-            <groupId>cool.et.mica</groupId>
-            <artifactId>et-event-consumer-redis</artifactId>
-            <scope>provided</scope>
-        </dependency>
     </dependencies>
 </project>

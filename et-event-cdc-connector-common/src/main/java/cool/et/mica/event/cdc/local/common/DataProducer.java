@@ -1,4 +1,4 @@
-package cool.et.mica.event.cdc.producer.wrappers;
+package cool.et.mica.event.cdc.local.common;
 
 import java.util.concurrent.CompletableFuture;
 

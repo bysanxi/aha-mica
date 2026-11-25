@@ -1,6 +1,5 @@
 package cool.et.mica.event.cdc.connector.configuration;
 
-import cool.et.mica.event.cdc.connector.unified.pipeline.common.health.ZookeeperHealthCheck;
 import cool.et.mica.event.cdc.local.common.EventuateLocalZookeperConfigurationProperties;
 import cool.et.mica.event.coordination.leadership.LeaderSelectorFactory;
 import cool.et.mica.event.coordination.leadership.zookeeper.ZkLeaderSelector;

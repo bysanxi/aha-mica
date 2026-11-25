@@ -1,9 +1,8 @@
-package cool.et.mica.event.cdc.connector.unified.pipeline.common.configuration;
+package cool.et.mica.event.cdc.connector.pipeline;
 
 import cool.et.mica.event.cdc.local.common.CdcDataPublisher;
-import cool.et.mica.event.cdc.local.common.PublishedEventPublishingStrategy;
 import cool.et.mica.event.cdc.local.common.PublishingFilter;
-import cool.et.mica.event.cdc.producer.wrappers.DataProducerFactory;
+import cool.et.mica.event.cdc.local.common.DataProducerFactory;
 import cool.et.mica.event.local.PublishedEvent;
 import io.micrometer.core.instrument.MeterRegistry;
 import org.springframework.context.annotation.Bean;

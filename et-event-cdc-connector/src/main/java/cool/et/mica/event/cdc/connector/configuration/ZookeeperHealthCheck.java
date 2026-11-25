@@ -1,4 +1,7 @@
-package cool.et.mica.event.cdc.connector.unified.pipeline.common.health;
+package cool.et.mica.event.cdc.connector.configuration;
+
+import cool.et.mica.event.cdc.connector.unified.pipeline.common.health.AbstractHealthCheck;
+import cool.et.mica.event.cdc.connector.unified.pipeline.common.health.HealthBuilder;
 
 import org.apache.curator.framework.CuratorFramework;
 import org.apache.curator.framework.CuratorFrameworkFactory;
@@ -6,10 +9,6 @@ import org.apache.curator.retry.RetryNTimes;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.health.contributor.Health;
-
-import java.util.Collections;
-import java.util.List;
 
 public class ZookeeperHealthCheck extends AbstractHealthCheck {
     private Logger logger = LoggerFactory.getLogger(getClass());

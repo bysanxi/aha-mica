@@ -1,5 +1,6 @@
 package cool.et.mica.event.cdc.producer.wrappers;
 
+import cool.et.mica.event.cdc.local.common.DataProducer;
 import cool.et.messaging.rabbitmq.spring.producer.EventuateRabbitMQProducer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

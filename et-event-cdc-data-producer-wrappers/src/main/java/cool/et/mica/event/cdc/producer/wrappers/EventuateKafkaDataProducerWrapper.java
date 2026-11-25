@@ -1,5 +1,6 @@
 package cool.et.mica.event.cdc.producer.wrappers;
 
+import cool.et.mica.event.cdc.local.common.DataProducer;
 import cool.et.messaging.kafka.producer.EventuateKafkaProducer;
 import cool.et.messaging.rocketmq.producer.EventuateRocketMQProducer;
 import org.slf4j.Logger;

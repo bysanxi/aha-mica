@@ -1,7 +1,7 @@
 package cool.et.mica.event.cdc.connector.configuration;
 
 import cool.et.mica.event.cdc.local.common.PublishingFilter;
-import cool.et.mica.event.cdc.producer.wrappers.DataProducerFactory;
+import cool.et.mica.event.cdc.local.common.DataProducerFactory;
 import cool.et.mica.event.cdc.producer.wrappers.EventuateKafkaDataProducerWrapper;
 import cool.et.mica.event.coordination.leadership.LeaderSelectorFactory;
 import cool.et.messaging.kafka.common.EventuateKafkaConfigurationProperties;

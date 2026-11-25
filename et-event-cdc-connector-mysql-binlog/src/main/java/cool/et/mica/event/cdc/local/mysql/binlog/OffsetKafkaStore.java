@@ -1,5 +1,6 @@
-package cool.et.mica.event.cdc.local.db.log.common;
+package cool.et.mica.event.cdc.local.mysql.binlog;
 
+import cool.et.mica.event.cdc.local.db.log.common.OffsetStore;
 import cool.et.mica.event.local.BinlogFileOffset;
 import cool.et.messaging.kafka.basic.consumer.EventuateKafkaConsumerConfigurationProperties;
 import cool.et.messaging.kafka.common.EventuateKafkaConfigurationProperties;

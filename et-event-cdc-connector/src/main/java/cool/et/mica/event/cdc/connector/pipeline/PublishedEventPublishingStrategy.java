@@ -1,5 +1,6 @@
-package cool.et.mica.event.cdc.local.common;
+package cool.et.mica.event.cdc.connector.pipeline;
 
+import cool.et.mica.event.cdc.local.common.PublishingStrategy;
 import cool.et.mica.event.common.json.mapper.JSonMapper;
 import cool.et.mica.event.local.PublishedEvent;
 import cool.et.messaging.kafka.common.AggregateTopicMapping;

@@ -11,7 +11,6 @@ import cool.et.mica.event.cdc.local.common.BinlogEntryHandler;
 import cool.et.mica.event.cdc.local.common.CdcProcessingStatusService;
 import cool.et.mica.event.cdc.local.common.OffsetProcessor;
 import cool.et.mica.event.cdc.local.db.log.common.DbLogClient;
-import cool.et.mica.event.cdc.local.db.log.common.OffsetKafkaStore;
 import cool.et.mica.event.cdc.local.db.log.common.OffsetStore;
 import cool.et.mica.event.common.jdbc.EventuateSchema;
 import cool.et.mica.event.common.jdbc.SchemaAndTable;

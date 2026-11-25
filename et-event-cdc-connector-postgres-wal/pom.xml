@@ -27,9 +27,5 @@
             <groupId>cool.et.mica</groupId>
             <artifactId>et-event-cdc-connector-db-log-common</artifactId>
         </dependency>
-        <dependency>
-            <groupId>cool.et.mica</groupId>
-            <artifactId>et-event-common-coordination-leadership-zookeeper</artifactId>
-        </dependency>
     </dependencies>
 </project>

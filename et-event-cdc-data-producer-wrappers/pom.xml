@@ -30,33 +30,21 @@
         </dependency>
         <dependency>
             <groupId>cool.et.mica</groupId>
-            <artifactId>et-messaging-rocketmq-spring-producer</artifactId>
+            <artifactId>et-messaging-rocketmq-producer</artifactId>
             <version>${project.version}</version>
         </dependency>
         <dependency>
             <groupId>cool.et.mica</groupId>
-            <artifactId>et-messaging-kafka-spring-producer</artifactId>
+            <artifactId>et-messaging-kafka-producer</artifactId>
             <version>${project.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>jakarta.validation</groupId>
-            <artifactId>jakarta.validation-api</artifactId>
         </dependency>
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-api</artifactId>
         </dependency>
         <dependency>
-            <groupId>io.micrometer</groupId>
-            <artifactId>micrometer-core</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>io.micrometer</groupId>
-            <artifactId>micrometer-registry-jmx</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>io.micrometer</groupId>
-            <artifactId>micrometer-registry-prometheus</artifactId>
+            <groupId>cool.et.mica</groupId>
+            <artifactId>et-event-cdc-connector-common</artifactId>
         </dependency>
     </dependencies>
 </project>

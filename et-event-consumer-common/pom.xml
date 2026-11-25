@@ -19,14 +19,6 @@
         </dependency>
         <dependency>
             <groupId>cool.et.mica</groupId>
-            <artifactId>et-event-common-json-mapper</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>cool.et.mica</groupId>
-            <artifactId>et-event-common-coordination-leadership</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>cool.et.mica</groupId>
             <artifactId>et-event-messaging</artifactId>
         </dependency>
     </dependencies>
