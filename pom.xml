@@ -2,11 +2,11 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>cool.et.mica</groupId>
-    <artifactId>et-mica</artifactId>
+    <groupId>com.kitaha.mica</groupId>
+    <artifactId>aha-mica</artifactId>
     <packaging>pom</packaging>
     <version>1.0.0</version>
-    <name>${project.artifactId}:${project.version}</name>
+    <name>Aha Mica</name>
 
     <properties>
         <java.version>21</java.version>
@@ -24,71 +24,71 @@
     </properties>
 
     <modules>
-        <module>et-messaging-common</module>
-        <module>et-messaging-rabbitmq</module>
-        <module>et-messaging-redis</module>
-        <module>et-messaging-activemq</module>
-        <module>et-messaging-kafka</module>
-        <module>et-messaging-besmq</module>
-        <module>et-messaging-rocketmq</module>
-        <module>et-event-common-id</module>
-        <module>et-event-common-name</module>
-        <module>et-event-common-jdbc</module>
-        <module>et-event-common-local</module>
-        <module>et-event-common-coordination-leadership</module>
-        <module>et-event-common-coordination-leadership-zookeeper</module>
-        <module>et-event-common-json-mapper</module>
-        <module>et-event-cdc-connector-db-log-common</module>
-        <module>et-event-cdc-connector-mysql-binlog</module>
-        <module>et-event-cdc-connector-postgres-wal</module>
-        <module>et-event-common</module>
-        <module>et-event-producer-jdbc</module>
-        <module>et-event-messaging</module>
-        <module>et-event-messaging-producer-common</module>
-        <module>et-event-consumer-common</module>
-        <module>et-event-consumer-rabbitmq</module>
-        <module>et-event-consumer-besmq</module>
-        <module>et-event-consumer-activemq</module>
-        <module>et-event-consumer-redis</module>
-        <module>et-event-consumer-kafka</module>
-        <module>et-event-consumer-rocketmq</module>
-        <module>et-event-consumer-jdbc</module>
-        <module>et-local-java-jdbc</module>
-        <module>et-event-cdc-data-producer-wrappers</module>
-        <module>et-event-cdc-connector-common</module>
-        <module>et-event-cdc-connector-polling</module>
-        <module>et-event-cdc-connector-unified</module>
-        <module>et-event-cdc</module>
-        <module>et-event-cdc-connector</module>
-        <module>et-event-cdc-connector-autoconfigure</module>
-        <module>et-event-cdc-service</module>
-        <module>et-event</module>
-        <module>et-spring-producer-jdbc</module>
-        <module>et-event-jdbc-rabbitmq</module>
-        <module>et-event-jdbc-besmq</module>
-        <module>et-event-jdbc-activemq</module>
-        <module>et-event-jdbc-redis</module>
-        <module>et-event-jdbc-kafka</module>
-        <module>et-event-jdbc-rocketmq</module>
-        <module>et-spring-messaging</module>
-        <module>et-spring-messaging-producer-common</module>
-        <module>et-spring-messaging-starter</module>
-        <module>et-spring-event-common-id</module>
-        <module>et-spring-event-common-common-jdbc</module>
-        <module>et-spring-event-common-jdbc</module>
-        <module>et-spring-event-common</module>
-        <module>et-spring-consumer-common</module>
-        <module>et-spring-consumer-jdbc</module>
-        <module>et-spring-consumer-kafka</module>
-        <module>et-spring-consumer-rocketmq</module>
-        <module>et-spring-event-publisher</module>
-        <module>et-spring-event-publisher-starter</module>
-        <module>et-spring-event-subscriber</module>
-        <module>et-spring-event-subscriber-starter</module>
-        <module>et-spring-event</module>
-        <module>et-spring-event-starter</module>
-        <module>et-spring-optimistic-locking</module>
-        <module>et-spring-event-common-name-starter</module>
+        <module>aha-messaging-common</module>
+        <module>aha-messaging-rabbitmq</module>
+        <module>aha-messaging-redis</module>
+        <module>aha-messaging-activemq</module>
+        <module>aha-messaging-kafka</module>
+        <module>aha-messaging-besmq</module>
+        <module>aha-messaging-rocketmq</module>
+        <module>aha-event-common-id</module>
+        <module>aha-event-common-name</module>
+        <module>aha-event-common-jdbc</module>
+        <module>aha-event-common-local</module>
+        <module>aha-event-common-coordination-leadership</module>
+        <module>aha-event-common-coordination-leadership-zookeeper</module>
+        <module>aha-event-common-json-mapper</module>
+        <module>aha-event-cdc-connector-db-log-common</module>
+        <module>aha-event-cdc-connector-mysql-binlog</module>
+        <module>aha-event-cdc-connector-postgres-wal</module>
+        <module>aha-event-common</module>
+        <module>aha-event-producer-jdbc</module>
+        <module>aha-event-messaging</module>
+        <module>aha-event-messaging-producer-common</module>
+        <module>aha-event-consumer-common</module>
+        <module>aha-event-consumer-rabbitmq</module>
+        <module>aha-event-consumer-besmq</module>
+        <module>aha-event-consumer-activemq</module>
+        <module>aha-event-consumer-redis</module>
+        <module>aha-event-consumer-kafka</module>
+        <module>aha-event-consumer-rocketmq</module>
+        <module>aha-event-consumer-jdbc</module>
+        <module>aha-local-java-jdbc</module>
+        <module>aha-event-cdc-data-producer-wrappers</module>
+        <module>aha-event-cdc-connector-common</module>
+        <module>aha-event-cdc-connector-polling</module>
+        <module>aha-event-cdc-connector-unified</module>
+        <module>aha-event-cdc</module>
+        <module>aha-event-cdc-connector</module>
+        <module>aha-event-cdc-connector-autoconfigure</module>
+        <module>aha-event-cdc-service</module>
+        <module>aha-event</module>
+        <module>aha-spring-producer-jdbc</module>
+        <module>aha-event-jdbc-rabbitmq</module>
+        <module>aha-event-jdbc-besmq</module>
+        <module>aha-event-jdbc-activemq</module>
+        <module>aha-event-jdbc-redis</module>
+        <module>aha-event-jdbc-kafka</module>
+        <module>aha-event-jdbc-rocketmq</module>
+        <module>aha-spring-messaging</module>
+        <module>aha-spring-messaging-producer-common</module>
+        <module>aha-spring-messaging-starter</module>
+        <module>aha-spring-event-common-id</module>
+        <module>aha-spring-event-common-common-jdbc</module>
+        <module>aha-spring-event-common-jdbc</module>
+        <module>aha-spring-event-common</module>
+        <module>aha-spring-consumer-common</module>
+        <module>aha-spring-consumer-jdbc</module>
+        <module>aha-spring-consumer-kafka</module>
+        <module>aha-spring-consumer-rocketmq</module>
+        <module>aha-spring-event-publisher</module>
+        <module>aha-spring-event-publisher-starter</module>
+        <module>aha-spring-event-subscriber</module>
+        <module>aha-spring-event-subscriber-starter</module>
+        <module>aha-spring-event</module>
+        <module>aha-spring-event-starter</module>
+        <module>aha-spring-optimistic-locking</module>
+        <module>aha-spring-event-common-name-starter</module>
     </modules>
 
     <dependencyManagement>
@@ -142,328 +142,328 @@
             </dependency>
 
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-messaging-common</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-messaging-common</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-messaging-rabbitmq</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-messaging-rabbitmq</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-messaging-besmq</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-messaging-besmq</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-messaging-redis</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-messaging-redis</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-messaging-activemq</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-messaging-activemq</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-messaging-kafka</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-messaging-kafka</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-messaging-rocketmq</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-messaging-rocketmq</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-common-id</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-common-id</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-common-name</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-common-name</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-common-jdbc</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-common-jdbc</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-common-local</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-common-local</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-common-coordination-leadership</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-common-coordination-leadership</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-common-coordination-leadership-zookeeper</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-common-coordination-leadership-zookeeper</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-common-json-mapper</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-common-json-mapper</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-producer-jdbc</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-producer-jdbc</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-messaging</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-messaging</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-messaging-producer-common</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-messaging-producer-common</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-consumer-common</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-consumer-common</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-consumer-rabbitmq</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-consumer-rabbitmq</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-consumer-besmq</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-consumer-besmq</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-consumer-activemq</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-consumer-activemq</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-consumer-redis</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-consumer-redis</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-consumer-kafka</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-consumer-kafka</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-consumer-rocketmq</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-consumer-rocketmq</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-consumer-jdbc</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-consumer-jdbc</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-local-java-jdbc</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-local-java-jdbc</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-cdc-data-producer-wrappers</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-cdc-data-producer-wrappers</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-cdc-connector-common</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-cdc-connector-common</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-cdc-connector-db-log-common</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-cdc-connector-db-log-common</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-cdc-connector-mysql-binlog</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-cdc-connector-mysql-binlog</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-cdc-connector-postgres-wal</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-cdc-connector-postgres-wal</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-cdc-connector-polling</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-cdc-connector-polling</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-cdc-connector-unified</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-cdc-connector-unified</artifactId>
                 <version>${project.version}</version>
             </dependency>
 <!--            <dependency>-->
-<!--                <groupId>cool.et.mica</groupId>-->
-<!--                <artifactId>et-event-common-common-spring-jdbc</artifactId>-->
+<!--                <groupId>com.kitaha.mica</groupId>-->
+<!--                <artifactId>aha-event-common-common-spring-jdbc</artifactId>-->
 <!--                <version>${project.version}</version>-->
 <!--            </dependency>-->
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-spring-event-common-jdbc</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-spring-event-common-jdbc</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-common</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-common</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-cdc</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-cdc</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-cdc-connector</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-cdc-connector</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-cdc-connector-autoconfigure</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-cdc-connector-autoconfigure</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-cdc-service</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-cdc-service</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-spring-producer-jdbc</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-spring-producer-jdbc</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-jdbc-rabbitmq</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-jdbc-rabbitmq</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-jdbc-besmq</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-jdbc-besmq</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-jdbc-activemq</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-jdbc-activemq</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-jdbc-redis</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-jdbc-redis</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-jdbc-kafka</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-jdbc-kafka</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-event-jdbc-rocketmq</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-event-jdbc-rocketmq</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-spring-messaging</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-spring-messaging</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-spring-messaging-producer-common</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-spring-messaging-producer-common</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-spring-messaging-starter</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-spring-messaging-starter</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-spring-event-common-id</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-spring-event-common-id</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-spring-event-common-name-starter</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-spring-event-common-name-starter</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-spring-event-common-common-jdbc</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-spring-event-common-common-jdbc</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-spring-event-common</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-spring-event-common</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-spring-consumer-common</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-spring-consumer-common</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-spring-consumer-jdbc</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-spring-consumer-jdbc</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-spring-consumer-kafka</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-spring-consumer-kafka</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-spring-event-publisher</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-spring-event-publisher</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-spring-event-publisher-starter</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-spring-event-publisher-starter</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-spring-event-subscriber</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-spring-event-subscriber</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-spring-event-subscriber-starter</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-spring-event-subscriber-starter</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-spring-event</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-spring-event</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-spring-event-starter</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-spring-event-starter</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-spring-optimistic-locking</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-spring-optimistic-locking</artifactId>
                 <version>${project.version}</version>
             </dependency>
         </dependencies>

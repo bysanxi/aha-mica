@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.kitaha.mica</groupId>
+        <artifactId>aha-messaging-kafka</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>aha-messaging-kafka-spring-basic-consumer</artifactId>
+    <packaging>jar</packaging>
+    <name>${project.artifactId}:${project.version}</name>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.kitaha.mica</groupId>
+            <artifactId>aha-messaging-kafka-basic-consumer</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.kitaha.mica</groupId>
+            <artifactId>aha-messaging-kafka-spring-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.kitaha.mica</groupId>
+            <artifactId>aha-messaging-kafka-spring-producer</artifactId>
+        </dependency>
+    </dependencies>
+
+</project>

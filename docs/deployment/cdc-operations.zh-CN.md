@@ -26,7 +26,7 @@ WHERE published = 0
 GROUP BY destination;
 ```
 
-使用轮询时，`GET /actuator/prometheus` 暴露由 Micrometer 记录的指标，例如 `eventuate.cdc.polling.query`、`eventuate.cdc.polling.publishing` 和 `eventuate.cdc.polling.marking`。可对比查询、发送和更新状态三个阶段的耗时。轮询的 published 计数器在记录状态更新完成前按查询选中的行累加。单条消息的投递结果应结合发件箱和订阅方状态确认。[轮询实现](../../et-event-cdc-connector-polling/src/main/java/cool/et/mica/event/cdc/local/polling/PollingDao.java)
+使用轮询时，`GET /actuator/prometheus` 暴露由 Micrometer 记录的指标，例如 `eventuate.cdc.polling.query`、`eventuate.cdc.polling.publishing` 和 `eventuate.cdc.polling.marking`。可对比查询、发送和更新状态三个阶段的耗时。轮询的 published 计数器在记录状态更新完成前按查询选中的行累加。单条消息的投递结果应结合发件箱和订阅方状态确认。[轮询实现](../../aha-event-cdc-connector-polling/src/main/java/com/kitaha/mica/event/cdc/local/polling/PollingDao.java)
 
 ## 重启时保留处理进度
 
@@ -41,4 +41,4 @@ GROUP BY destination;
 - 清理任务操作所配置 schema 下的 `message` 和 `received_messages`，按 `creation_time` 判断删除范围，超期的未投递消息也可能被删除。如果投递延迟可能超过保留期，应保持发件箱清理关闭。
 - 删除 `received_messages` 记录会同时移除对应的去重历史。根据可接受的停机时间和可能重放的最早消息确定保留期。
 
-[清理配置](../../et-event-cdc-connector-unified/src/main/java/cool/et/mica/event/cdc/connector/unified/pipeline/common/properties/MessageCleanerProperties.java) · [清理实现](../../et-event-cdc-connector-unified/src/main/java/cool/et/mica/event/cdc/connector/unified/pipeline/MessageCleaner.java)
+[清理配置](../../aha-event-cdc-connector-unified/src/main/java/com/kitaha/mica/event/cdc/connector/unified/pipeline/common/properties/MessageCleanerProperties.java) · [清理实现](../../aha-event-cdc-connector-unified/src/main/java/com/kitaha/mica/event/cdc/connector/unified/pipeline/MessageCleaner.java)

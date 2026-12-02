@@ -1,10 +1,10 @@
-# et-mica 项目规则索引
+# Aha Mica 项目规则索引
 
 本文件是 Codex、Cursor 等编码工具在本仓库的共同入口。提出方案、修改或评审代码前，按目标路径和任务内容阅读适用的规则。
 
 ## 按任务加读
 
-- 新增、移动或重命名 Maven 模块、Java 包、Spring Starter 或 CDC 服务，或修改引用这些名称的 POM、配置、脚本和接入示例时，先读[项目命名规则](rules/general/et-mica-naming.md)。
+- 新增、移动或重命名 Maven 模块、Java 包、Spring Starter 或 CDC 服务，或修改引用这些名称的 POM、配置、脚本和接入示例时，先读[项目命名规则](rules/general/aha-mica-naming.md)。
 
 ## 文档分层
 

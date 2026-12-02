@@ -1,0 +1,3 @@
+com.kitaha.mica.spring.messaging.autoconfigure.EventuateTramRabbitMQMessageConsumerAutoConfiguration
+com.kitaha.mica.spring.messaging.autoconfigure.EventuateTramActiveMQMessageConsumerAutoConfiguration
+com.kitaha.mica.spring.messaging.autoconfigure.TramMessageProducerJdbcAutoConfiguration

@@ -1,0 +1,14 @@
+package com.kitaha.mica.messaging.kafka.spring.producer;
+
+import com.kitaha.mica.messaging.kafka.producer.EventuateKafkaProducerConfigurationProperties;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.context.annotation.Bean;
+
+@EnableConfigurationProperties(EventuateKafkaProducerSpringConfigurationProperties.class)
+public class EventuateKafkaProducerSpringConfigurationPropertiesConfiguration {
+
+  @Bean
+  public EventuateKafkaProducerConfigurationProperties eventuateKafkaProducerConfigurationProperties(EventuateKafkaProducerSpringConfigurationProperties eventuateKafkaProducerSpringConfigurationProperties) {
+    return new EventuateKafkaProducerConfigurationProperties(eventuateKafkaProducerSpringConfigurationProperties.getProperties());
+  }
+}

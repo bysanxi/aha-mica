@@ -2,7 +2,7 @@
 
 [English](cdc.md) | 简体中文
 
-`et-event-cdc-service` 是独立运行的 Spring Boot 服务。Reader 从数据库读取变化，Pipeline 决定处理哪张表，传输适配器负责把消息送到目标中间件。默认组合是 MySQL 轮询和 Redis Streams。
+`aha-event-cdc-service` 是独立运行的 Spring Boot 服务。Reader 从数据库读取变化，Pipeline 决定处理哪张表，传输适配器负责把消息送到目标中间件。默认组合是 MySQL 轮询和 Redis Streams。
 
 具体属性见[配置参考](cdc-reference.zh-CN.md)。投递验证、故障恢复和消息清理见 [CDC 运维手册](cdc-operations.zh-CN.md)。
 
@@ -10,20 +10,20 @@
 
 从 [README](../../README.zh-CN.md) 构建并启动。可执行 JAR 内置以下配置。
 
-- `EVENT_DB_SCHEMA` 默认是 `et_mica`。`EVENT_DB_URL` 覆盖 JDBC 地址，默认使用本机 MySQL 和这个数据库名。自定义 JDBC 地址时，schema 也应指向消息表所在的数据库。
+- `EVENT_DB_SCHEMA` 默认是 `aha_mica`。`EVENT_DB_URL` 覆盖 JDBC 地址，默认使用本机 MySQL 和这个数据库名。自定义 JDBC 地址时，schema 也应指向消息表所在的数据库。
 - `EVENT_DB_USER` 和 `EVENT_DB_PASSWORD` 指定 CDC 的数据库账号。轮询模式需要读取 `message` 表并更新 `published` 字段。
 - `EVENT_REDIS_SERVERS` 默认是 `localhost:6379`。启用 Redis 认证时设置 `EVENT_REDIS_PASSWORD`。`eventuate.redis.partitions` 默认是 `2`，订阅方需使用相同的 Redis 实例和分区数。
 - `spring.profiles.active` 默认是 `Redis,EventuatePolling`。切换组合时，选择一种传输和所需的读取模式。
 - 默认通过 `GET /actuator/health` 查看服务健康状态，通过 `GET /actuator/prometheus` 获取指标，端口是 `7000`。
 
-完整配置见 [CDC 默认配置](../../et-event-cdc-service/src/main/resources/application.properties)。
+完整配置见 [CDC 默认配置](../../aha-event-cdc-service/src/main/resources/application.properties)。
 
 ## 读取方式
 
 - `EventuatePolling` 使用 JDBC 轮询。默认空轮询间隔为 500 毫秒，每次最多取 1000 条，分别通过 `eventuatelocal.cdc.polling.interval.in.milliseconds` 和 `eventuatelocal.cdc.max.events.per.polling` 调整。
 - `PostgresWal` 使用 PostgreSQL 逻辑复制。部署时需准备复制权限、复制槽和监控表。显式 Reader 类型为 `postgres-wal`。
 - 默认 Reader 在上述两个读取 profile 均未启用时选择 MySQL binlog。部署时需准备数据库的 binlog、复制权限、唯一的 binlog 客户端 ID，以及监控和偏移量存储。显式 Reader 类型为 `mysql-binlog`。
-- 显式定义 Reader 时，`type` 取 `polling`、`mysql-binlog` 或 `postgres-wal`。读取方式特有的字段以对应 Reader 的属性类为准。[CDC Reader 实现](../../et-event-cdc-connector-unified/src/main/java/cool/et/mica/event/cdc/connector/unified/pipeline/)
+- 显式定义 Reader 时，`type` 取 `polling`、`mysql-binlog` 或 `postgres-wal`。读取方式特有的字段以对应 Reader 的属性类为准。[CDC Reader 实现](../../aha-event-cdc-connector-unified/src/main/java/com/kitaha/mica/event/cdc/connector/unified/pipeline/)
 
 MySQL 日志事件类型和查看命令见 [binlog 说明](../../binlog.zh-CN.md)。
 
@@ -79,7 +79,7 @@ eventuate.cdc.pipeline.billing.sourceTableName=message
 设好 `EVENT_DB_USER`、`EVENT_DB_PASSWORD` 和 Redis 地址后，在项目根目录启动：
 
 ```sh
-java -jar et-event-cdc-service/target/et-event-cdc-service-1.0.0-exec.jar --spring.config.additional-location=file:./cdc.properties
+java -jar aha-event-cdc-service/target/aha-event-cdc-service-1.0.0-exec.jar --spring.config.additional-location=file:./cdc.properties
 ```
 
 ## 验证和排查

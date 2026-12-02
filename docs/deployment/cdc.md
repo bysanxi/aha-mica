@@ -2,7 +2,7 @@
 
 English | [简体中文](cdc.zh-CN.md)
 
-`et-event-cdc-service` is a standalone Spring Boot service. A reader reads database changes, a pipeline selects the source table and converts rows, and a transport adapter sends messages to the broker. The default setup polls MySQL and sends to Redis Streams.
+`aha-event-cdc-service` is a standalone Spring Boot service. A reader reads database changes, a pipeline selects the source table and converts rows, and a transport adapter sends messages to the broker. The default setup polls MySQL and sends to Redis Streams.
 
 Look up exact properties in the [configuration reference](cdc-reference.md). For delivery verification, recovery, and cleanup, see [CDC operations](cdc-operations.md).
 
@@ -10,20 +10,20 @@ Look up exact properties in the [configuration reference](cdc-reference.md). For
 
 The executable JAR contains the following defaults. Build and start it using the [README](../../README.md).
 
-- `EVENT_DB_SCHEMA` defaults to `et_mica`. `EVENT_DB_URL` overrides the JDBC URL, which defaults to MySQL on localhost using that database name. When overriding the URL, set the schema to the database containing the outbox table.
+- `EVENT_DB_SCHEMA` defaults to `aha_mica`. `EVENT_DB_URL` overrides the JDBC URL, which defaults to MySQL on localhost using that database name. When overriding the URL, set the schema to the database containing the outbox table.
 - `EVENT_DB_USER` and `EVENT_DB_PASSWORD` supply the CDC database credentials. The polling reader needs to read `message` and update its `published` column.
 - `EVENT_REDIS_SERVERS` defaults to `localhost:6379`. Set `EVENT_REDIS_PASSWORD` when Redis requires authentication. `eventuate.redis.partitions` defaults to `2`. Configure subscribers with the same Redis instance and partition count.
 - `spring.profiles.active` defaults to `Redis,EventuatePolling`. Select one transport and the desired reader mode when changing the setup.
 - On the default port `7000`, use `GET /actuator/health` for service health and `GET /actuator/prometheus` for metrics.
 
-[Default CDC configuration](../../et-event-cdc-service/src/main/resources/application.properties)
+[Default CDC configuration](../../aha-event-cdc-service/src/main/resources/application.properties)
 
 ## Reader modes
 
 - `EventuatePolling` uses JDBC polling. It waits 500 milliseconds on an empty poll and reads up to 1,000 rows at a time by default. Change these settings with `eventuatelocal.cdc.polling.interval.in.milliseconds` and `eventuatelocal.cdc.max.events.per.polling`, respectively.
 - `PostgresWal` uses PostgreSQL logical replication. Prepare replication privileges, replication slots, and the monitoring table. The explicit reader type is `postgres-wal`.
 - The default reader uses the MySQL binary log when both reader profiles above are inactive. Prepare the binary log, replication privileges, a unique binlog client ID, monitoring, and offset storage. The explicit reader type is `mysql-binlog`.
-- When declaring a named reader, set `type` to `polling`, `mysql-binlog`, or `postgres-wal`. The corresponding reader properties class defines the settings specific to that mode. [CDC reader implementation](../../et-event-cdc-connector-unified/src/main/java/cool/et/mica/event/cdc/connector/unified/pipeline/)
+- When declaring a named reader, set `type` to `polling`, `mysql-binlog`, or `postgres-wal`. The corresponding reader properties class defines the settings specific to that mode. [CDC reader implementation](../../aha-event-cdc-connector-unified/src/main/java/com/kitaha/mica/event/cdc/connector/unified/pipeline/)
 
 For MySQL binlog event types and inspection commands, see the [binary log guide](../../binlog.md).
 
@@ -79,7 +79,7 @@ eventuate.cdc.pipeline.billing.sourceTableName=message
 Set `EVENT_DB_USER`, `EVENT_DB_PASSWORD`, and the Redis address, then start CDC from the repository root.
 
 ```sh
-java -jar et-event-cdc-service/target/et-event-cdc-service-1.0.0-exec.jar --spring.config.additional-location=file:./cdc.properties
+java -jar aha-event-cdc-service/target/aha-event-cdc-service-1.0.0-exec.jar --spring.config.additional-location=file:./cdc.properties
 ```
 
 ## Verification and troubleshooting

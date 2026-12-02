@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <artifactId>aha-mica</artifactId>
+        <groupId>com.kitaha.mica</groupId>
+        <version>1.0.0</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>aha-messaging-redis</artifactId>
+    <packaging>pom</packaging>
+    <version>1.0.0</version>
+    <name>${project.artifactId}:${project.version}</name>
+
+    <modules>
+        <module>aha-messaging-redis-spring-common</module>
+        <module>aha-messaging-redis-spring-coordination-leadership</module>
+        <module>aha-messaging-redis-spring-producer</module>
+        <module>aha-messaging-redis-spring-consumer</module>
+    </modules>
+
+    <dependencyManagement>
+        <dependencies>
+            <!-- ZooKeeper client -->
+<!--            <dependency>-->
+<!--                <groupId>org.apache.curator</groupId>-->
+<!--                <artifactId>curator-framework</artifactId>-->
+<!--                <version>${curator.version}</version>-->
+<!--            </dependency>-->
+<!--            <dependency>-->
+<!--                <groupId>org.apache.curator</groupId>-->
+<!--                <artifactId>curator-recipes</artifactId>-->
+<!--                <version>${curator.version}</version>-->
+<!--            </dependency>-->
+            <dependency>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-messaging-common</artifactId>
+                <version>${project.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-messaging-redis-spring-common</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-messaging-redis-spring-coordination-leadership</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-messaging-redis-spring-producer</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-messaging-redis-spring-consumer</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+</project>

@@ -1,0 +1,36 @@
+package com.kitaha.mica.event.cdc.connector.unified.pipeline.common.configuration;
+
+import com.kitaha.mica.event.cdc.connector.unified.pipeline.common.properties.CdcPipelineReaderProperties;
+import com.kitaha.mica.event.cdc.local.common.EventuateConfigurationProperties;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+
+public class CommonCdcDefaultPipelineReaderConfiguration {
+  @Value("${spring.profiles.active:#{\"\"}}")
+  private String springProfilesActive;
+
+  @Value("${spring.datasource.url:#{null}}")
+  private String dataSourceURL;
+
+  @Value("${spring.datasource.username:#{null}}")
+  private String dataSourceUserName;
+
+  @Value("${spring.datasource.password:#{null}}")
+  private String dataSourcePassword;
+
+  @Value("${spring.datasource.driver.class.name:#{null}}")
+  private String dataSourceDriverClassName;
+
+  @Autowired
+  protected EventuateConfigurationProperties eventuateConfigurationProperties;
+
+  protected void initCdcPipelineReaderProperties(CdcPipelineReaderProperties cdcPipelineReaderProperties) {
+    cdcPipelineReaderProperties.setDataSourceUrl(dataSourceURL);
+    cdcPipelineReaderProperties.setDataSourceUserName(dataSourceUserName);
+    cdcPipelineReaderProperties.setDataSourcePassword(dataSourcePassword);
+    cdcPipelineReaderProperties.setDataSourceDriverClassName(dataSourceDriverClassName);
+    cdcPipelineReaderProperties.setLeadershipLockPath(eventuateConfigurationProperties.getLeadershipLockPath());
+    cdcPipelineReaderProperties.setReaderName(eventuateConfigurationProperties.getReaderName());
+    cdcPipelineReaderProperties.setOutboxId(eventuateConfigurationProperties.getOutboxId());
+  }
+}

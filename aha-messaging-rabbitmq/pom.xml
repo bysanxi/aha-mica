@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <artifactId>aha-mica</artifactId>
+        <groupId>com.kitaha.mica</groupId>
+        <version>1.0.0</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>aha-messaging-rabbitmq</artifactId>
+    <packaging>pom</packaging>
+    <version>1.0.0</version>
+    <name>${project.artifactId}:${project.version}</name>
+
+    <modules>
+        <module>aha-messaging-rabbitmq-spring-common</module>
+        <module>aha-messaging-rabbitmq-spring-producer</module>
+        <module>aha-messaging-rabbitmq-spring-consumer</module>
+    </modules>
+
+    <dependencyManagement>
+        <dependencies>
+            <!-- ZooKeeper client -->
+            <dependency>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-messaging-common</artifactId>
+                <version>${project.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-messaging-rabbitmq-spring-common</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-messaging-rabbitmq-spring-producer</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-messaging-rabbitmq-spring-consumer</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+</project>

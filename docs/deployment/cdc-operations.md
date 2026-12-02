@@ -26,7 +26,7 @@ WHERE published = 0
 GROUP BY destination;
 ```
 
-For polling, `GET /actuator/prometheus` exposes metrics backed by Micrometer meters such as `eventuate.cdc.polling.query`, `eventuate.cdc.polling.publishing`, and `eventuate.cdc.polling.marking`. Compare time spent querying, publishing, and updating rows. The polling published counter is incremented for selected rows before the status update completes. Verify individual delivery with outbox and consumer state. [Polling implementation](../../et-event-cdc-connector-polling/src/main/java/cool/et/mica/event/cdc/local/polling/PollingDao.java)
+For polling, `GET /actuator/prometheus` exposes metrics backed by Micrometer meters such as `eventuate.cdc.polling.query`, `eventuate.cdc.polling.publishing`, and `eventuate.cdc.polling.marking`. Compare time spent querying, publishing, and updating rows. The polling published counter is incremented for selected rows before the status update completes. Verify individual delivery with outbox and consumer state. [Polling implementation](../../aha-event-cdc-connector-polling/src/main/java/com/kitaha/mica/event/cdc/local/polling/PollingDao.java)
 
 ## Preserve progress across restarts
 
@@ -41,4 +41,4 @@ Define a cleaner under `eventuate.cdc.cleaner.<name>.<field>`. Use `pipeline` to
 - The cleaner targets `message` and `received_messages` in its configured schema. It uses `creation_time` as its deletion criterion, so old unpublished rows can be deleted too. Keep outbox cleanup disabled if a delayed publication could exceed the retention period.
 - Removing `received_messages` records also removes the corresponding deduplication history. Set retention against expected outages and the oldest message you may replay.
 
-[Cleaner settings](../../et-event-cdc-connector-unified/src/main/java/cool/et/mica/event/cdc/connector/unified/pipeline/common/properties/MessageCleanerProperties.java) · [Cleaner implementation](../../et-event-cdc-connector-unified/src/main/java/cool/et/mica/event/cdc/connector/unified/pipeline/MessageCleaner.java)
+[Cleaner settings](../../aha-event-cdc-connector-unified/src/main/java/com/kitaha/mica/event/cdc/connector/unified/pipeline/common/properties/MessageCleanerProperties.java) · [Cleaner implementation](../../aha-event-cdc-connector-unified/src/main/java/com/kitaha/mica/event/cdc/connector/unified/pipeline/MessageCleaner.java)

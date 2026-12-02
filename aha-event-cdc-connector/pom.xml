@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.kitaha.mica</groupId>
+        <artifactId>aha-mica</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>aha-event-cdc-connector</artifactId>
+    <packaging>jar</packaging>
+    <name>${project.artifactId}:${project.version}</name>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.kitaha.mica</groupId>
+            <artifactId>aha-event-cdc-connector-unified</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.kitaha.mica</groupId>
+            <artifactId>aha-messaging-redis-spring-common</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.kitaha.mica</groupId>
+            <artifactId>aha-messaging-activemq-spring-common</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.kitaha.mica</groupId>
+            <artifactId>aha-messaging-rabbitmq-spring-producer</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.kitaha.mica</groupId>
+            <artifactId>aha-messaging-rocketmq-spring-producer</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.kitaha.mica</groupId>
+            <artifactId>aha-messaging-kafka-spring-producer</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.kitaha.mica</groupId>
+            <artifactId>aha-messaging-redis-spring-coordination-leadership</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.kitaha.mica</groupId>
+            <artifactId>aha-spring-event-common-common-jdbc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.kitaha.mica</groupId>
+            <artifactId>aha-event-common-coordination-leadership-zookeeper</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-jdbc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.kitaha.mica</groupId>
+            <artifactId>aha-event-cdc-data-producer-wrappers</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.kitaha.mica</groupId>
+            <artifactId>aha-messaging-kafka-common</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+    </dependencies>
+
+</project>

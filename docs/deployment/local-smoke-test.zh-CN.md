@@ -7,7 +7,7 @@
 ## 准备 MySQL 和 Redis
 
 1. 启动 MySQL，并在 `localhost:6379` 启动支持 Streams 的 Redis 实例。
-2. 创建空的 MySQL schema `mica_demo`，给示例账号授予测试表的读写权限。在 `mica_demo` 中执行 [Mica 建表脚本](../../db/mysql/schema.sql)，再创建示例业务表并插入两条订单。
+2. 创建空的 MySQL schema `aha_mica`，给示例账号授予测试表的读写权限。在 `aha_mica` 中执行 [Aha Mica 建表脚本](../../db/mysql/schema.sql)，再创建示例业务表并插入两条订单。
 
 ```sql
 CREATE TABLE orders (
@@ -20,13 +20,13 @@ INSERT INTO orders (id, status) VALUES (101, 'PENDING'), (102, 'PENDING');
 
 ## 启动 CDC
 
-先用 JDK 21 在 Mica 仓库根目录执行 `mvn clean install`，然后在该目录启动 CDC。把下面的数据库账号和密码替换为本地配置。
+先用 JDK 21 在 Aha Mica 仓库根目录执行 `mvn clean install`，然后在该目录启动 CDC。把下面的数据库账号和密码替换为本地配置。
 
 ```powershell
-$env:EVENT_DB_SCHEMA = 'mica_demo'
+$env:EVENT_DB_SCHEMA = 'aha_mica'
 $env:EVENT_DB_USER = 'mica_demo'
 $env:EVENT_DB_PASSWORD = 'YOUR_DB_PASSWORD'
-java -jar et-event-cdc-service/target/et-event-cdc-service-1.0.0-exec.jar
+java -jar aha-event-cdc-service/target/aha-event-cdc-service-1.0.0-exec.jar
 ```
 
 访问 `http://localhost:7000/actuator/health` 检查状态。本例使用默认的 `Redis,EventuatePolling` profiles。
@@ -55,8 +55,8 @@ java -jar et-event-cdc-service/target/et-event-cdc-service-1.0.0-exec.jar
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>cool.et.mica</groupId>
-                <artifactId>et-mica</artifactId>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-mica</artifactId>
                 <version>1.0.0</version>
                 <type>pom</type>
                 <scope>import</scope>
@@ -70,16 +70,16 @@ java -jar et-event-cdc-service/target/et-event-cdc-service-1.0.0-exec.jar
             <artifactId>spring-boot-starter-webmvc</artifactId>
         </dependency>
         <dependency>
-            <groupId>cool.et.mica</groupId>
-            <artifactId>et-spring-event-starter</artifactId>
+            <groupId>com.kitaha.mica</groupId>
+            <artifactId>aha-spring-event-starter</artifactId>
         </dependency>
         <dependency>
-            <groupId>cool.et.mica</groupId>
-            <artifactId>et-event-jdbc-redis</artifactId>
+            <groupId>com.kitaha.mica</groupId>
+            <artifactId>aha-event-jdbc-redis</artifactId>
         </dependency>
         <dependency>
-            <groupId>cool.et.mica</groupId>
-            <artifactId>et-spring-consumer-jdbc</artifactId>
+            <groupId>com.kitaha.mica</groupId>
+            <artifactId>aha-spring-consumer-jdbc</artifactId>
         </dependency>
     </dependencies>
 
@@ -136,11 +136,11 @@ class OrderController {
 
 ```properties
 server.port=8080
-spring.datasource.url=jdbc:mysql://localhost:3306/mica_demo?serverTimezone=UTC
+spring.datasource.url=jdbc:mysql://localhost:3306/aha_mica?serverTimezone=UTC
 spring.datasource.username=${EVENT_DB_USER}
 spring.datasource.password=${EVENT_DB_PASSWORD}
 spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
-eventuate.database.schema=mica_demo
+eventuate.database.schema=aha_mica
 eventuate.redis.servers=localhost:6379
 eventuate.redis.partitions=2
 ```

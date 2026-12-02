@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <artifactId>aha-mica</artifactId>
+        <groupId>com.kitaha.mica</groupId>
+        <version>1.0.0</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>aha-messaging-kafka</artifactId>
+    <packaging>pom</packaging>
+    <version>1.0.0</version>
+    <name>${project.artifactId}:${project.version}</name>
+
+    <modules>
+        <module>aha-messaging-kafka-common</module>
+        <module>aha-messaging-kafka-basic-consumer</module>
+        <module>aha-messaging-kafka-consumer</module>
+        <module>aha-messaging-kafka-producer</module>
+        <module>aha-messaging-kafka-spring-common</module>
+        <module>aha-messaging-kafka-spring-basic-consumer</module>
+        <module>aha-messaging-kafka-spring-consumer</module>
+        <module>aha-messaging-kafka-spring-producer</module>
+    </modules>
+
+    <dependencyManagement>
+        <dependencies>
+            <!-- ZooKeeper client -->
+            <!--            <dependency>-->
+            <!--                <groupId>org.apache.curator</groupId>-->
+            <!--                <artifactId>curator-framework</artifactId>-->
+            <!--                <version>${curator.version}</version>-->
+            <!--            </dependency>-->
+            <!--            <dependency>-->
+            <!--                <groupId>org.apache.curator</groupId>-->
+            <!--                <artifactId>curator-recipes</artifactId>-->
+            <!--                <version>${curator.version}</version>-->
+            <!--            </dependency>-->
+            <dependency>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-messaging-common</artifactId>
+                <version>${project.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-messaging-kafka-common</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-messaging-kafka-basic-consumer</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-messaging-kafka-consumer</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-messaging-kafka-producer</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-messaging-kafka-spring-common</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-messaging-kafka-spring-basic-consumer</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.kitaha.mica</groupId>
+                <artifactId>aha-messaging-kafka-spring-producer</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+</project>

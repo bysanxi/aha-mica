@@ -2,7 +2,7 @@
 
 English | [简体中文](transactional-messaging.zh-CN.md)
 
-ET Mica takes messages produced in a service's local transaction and delivers them to subscribers. The publisher stores its business state and outgoing messages. CDC handles delivery between processes, and each subscriber executes its own business transaction.
+Aha Mica takes messages produced in a service's local transaction and delivers them to subscribers. The publisher stores its business state and outgoing messages. CDC handles delivery between processes, and each subscriber executes its own business transaction.
 
 See the [Spring Boot integration guide](spring-integration.md) for dependencies, transport configuration, and extension points.
 
@@ -16,7 +16,7 @@ Use a domain event to describe a business fact. Use a plain message when the con
 
 ## Design
 
-A business update and its outgoing notification must either be recorded together or roll back together. Mica uses the `message` table in the business database as its transactional outbox. The publisher writes the business data and message in the same local transaction. CDC forwards the message asynchronously after the transaction commits.
+A business update and its outgoing notification must either be recorded together or roll back together. Aha Mica uses the `message` table in the business database as its transactional outbox. The publisher writes the business data and message in the same local transaction. CDC forwards the message asynchronously after the transaction commits.
 
 ```mermaid
 sequenceDiagram
@@ -42,13 +42,13 @@ In applications with multiple data sources, the business write and the JDBC publ
 - `DomainEventDispatcher` subscribes by aggregate type, finds the handler by event type, and deserializes the payload. A handler can read the event object, aggregate ID, and event ID from `DomainEventEnvelope`.
 - The default event type is the fully qualified name of the business event class. Publishers and subscribers can share the event definition or map the event names explicitly with `DomainEventNameMapping`. An explicit string for the aggregate type keeps the channel name independent of the business class's package.
 
-[Domain event publisher](../../et-event/src/main/java/cool/et/mica/event/publisher/DomainEventPublisherImpl.java) · [Domain event dispatcher](../../et-event/src/main/java/cool/et/mica/event/subscriber/DomainEventDispatcher.java)
+[Domain event publisher](../../aha-event/src/main/java/com/kitaha/mica/event/publisher/DomainEventPublisherImpl.java) · [Domain event dispatcher](../../aha-event/src/main/java/com/kitaha/mica/event/subscriber/DomainEventDispatcher.java)
 
 ## JDBC publishing and message IDs
 
 The JDBC publisher stores `destination`, `headers`, and `payload` in the `message` table. By default the application generates message IDs, which is the mode used by the repository's MySQL schema. To switch a publishing application to database-generated IDs, configure `eventuate.outbox.id` and use a schema with a `dbid` column that generates IDs. Configure the corresponding outbox ID on the CDC reader as well. Use application-generated IDs with the README's default schema.
 
-[JDBC publisher](../../et-event-producer-jdbc/src/main/java/cool/et/mica/event/messaging/producer/jdbc/MessageProducerJdbcImpl.java) · [MySQL schema](../../db/mysql/schema.sql)
+[JDBC publisher](../../aha-event-producer-jdbc/src/main/java/com/kitaha/mica/event/messaging/producer/jdbc/MessageProducerJdbcImpl.java) · [MySQL schema](../../db/mysql/schema.sql)
 
 ## How CDC forwards messages
 
@@ -63,10 +63,10 @@ The JDBC publisher stores `destination`, `headers`, and `payload` in the `messag
 
 If the broker accepts a message and CDC exits before updating `published`, the reader may send it again after restarting. Consumers should account for possible redelivery.
 
-With `et-spring-consumer-jdbc`, Mica attempts to insert a record into `received_messages` before calling the handler. The table uses the combination of `consumer_id` and `message_id` as its primary key to detect duplicates. The first time a message is handled, the deduplication record and any business writes in that transaction commit together. If business processing rolls back the transaction, the deduplication record rolls back too.
+With `aha-spring-consumer-jdbc`, Aha Mica attempts to insert a record into `received_messages` before calling the handler. The table uses the combination of `consumer_id` and `message_id` as its primary key to detect duplicates. The first time a message is handled, the deduplication record and any business writes in that transaction commit together. If business processing rolls back the transaction, the deduplication record rolls back too.
 
 Instances of the same logical subscription share one subscription ID. Handlers serving a different purpose use a different ID. Side effects outside the transaction, such as HTTP requests, payments, and email, need their own idempotency strategy. One option is a stable business idempotency key.
 
 Events for the same aggregate share a partition key. Actual ordering depends on the transport, partitioning, and consumer concurrency. When a deployment must process historical messages, check the aggregate types, event types, subscription IDs, and broker channel mappings.
 
-[JDBC duplicate detector](../../et-event-consumer-jdbc/src/main/java/cool/et/mica/event/messaging/consumer/jdbc/SqlTableBasedDuplicateMessageDetector.java)
+[JDBC duplicate detector](../../aha-event-consumer-jdbc/src/main/java/com/kitaha/mica/event/messaging/consumer/jdbc/SqlTableBasedDuplicateMessageDetector.java)

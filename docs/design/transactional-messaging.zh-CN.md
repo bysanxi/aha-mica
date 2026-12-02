@@ -2,7 +2,7 @@
 
 [English](transactional-messaging.md) | 简体中文
 
-ET Mica 把服务本地事务中产生的消息交给订阅方。发布方保存业务状态和待发消息，CDC 负责跨进程投递，订阅方负责执行自己的业务事务。
+Aha Mica 把服务本地事务中产生的消息交给订阅方。发布方保存业务状态和待发消息，CDC 负责跨进程投递，订阅方负责执行自己的业务事务。
 
 依赖选择、传输配置和扩展方式见 [Spring Boot 接入指南](spring-integration.zh-CN.md)。
 
@@ -16,7 +16,7 @@ ET Mica 把服务本地事务中产生的消息交给订阅方。发布方保存
 
 ## 设计思想
 
-业务更新和发送通知要么同时记录，要么一起回滚。Mica 使用业务数据库中的 `message` 表作为事务发件箱（Transactional Outbox），发布方在同一个本地事务中完成业务写入和消息写入。提交后，CDC 异步转发消息。
+业务更新和发送通知要么同时记录，要么一起回滚。Aha Mica 使用业务数据库中的 `message` 表作为事务发件箱（Transactional Outbox），发布方在同一个本地事务中完成业务写入和消息写入。提交后，CDC 异步转发消息。
 
 ```mermaid
 sequenceDiagram
@@ -42,13 +42,13 @@ sequenceDiagram
 - `DomainEventDispatcher` 通过聚合类型订阅消息，根据事件类型找到处理器并反序列化载荷。处理器可以从 `DomainEventEnvelope` 读取事件对象、聚合 ID 和事件 ID。
 - 默认事件类型是业务事件类的全限定名。发布方和订阅方可以共享事件定义，也可以用 `DomainEventNameMapping` 显式映射协议中的类型名称。把聚合类型写成显式字符串，可以让通道名独立于业务类包路径。
 
-实现入口见 [领域事件发布器](../../et-event/src/main/java/cool/et/mica/event/publisher/DomainEventPublisherImpl.java)和[领域事件分派器](../../et-event/src/main/java/cool/et/mica/event/subscriber/DomainEventDispatcher.java)。
+实现入口见 [领域事件发布器](../../aha-event/src/main/java/com/kitaha/mica/event/publisher/DomainEventPublisherImpl.java)和[领域事件分派器](../../aha-event/src/main/java/com/kitaha/mica/event/subscriber/DomainEventDispatcher.java)。
 
 ## JDBC 发布与消息 ID
 
 JDBC 发布器将 `destination`、`headers` 和 `payload` 写入 `message` 表。默认由应用生成消息 ID，仓库的 MySQL 建表脚本使用这一方式。应用如果配置 `eventuate.outbox.id` 以切换到数据库生成 ID，消息表需要有用于生成 ID 的 `dbid` 列，CDC Reader 也需要对应的 outbox ID。使用 README 中的默认建表脚本时，业务发布方使用默认 ID 策略。
 
-实现入口见 [JDBC 发布器](../../et-event-producer-jdbc/src/main/java/cool/et/mica/event/messaging/producer/jdbc/MessageProducerJdbcImpl.java)和 [MySQL 建表脚本](../../db/mysql/schema.sql)。
+实现入口见 [JDBC 发布器](../../aha-event-producer-jdbc/src/main/java/com/kitaha/mica/event/messaging/producer/jdbc/MessageProducerJdbcImpl.java)和 [MySQL 建表脚本](../../db/mysql/schema.sql)。
 
 ## CDC 如何转发
 
@@ -63,10 +63,10 @@ JDBC 发布器将 `destination`、`headers` 和 `payload` 写入 `message` 表�
 
 如果中间件已接收消息，但 CDC 在更新 `published` 前退出，Reader 重启后可能再次投递该消息。订阅方需要按可能重复投递设计。
 
-启用 `et-spring-consumer-jdbc` 后，Mica 在调用处理器前尝试插入 `received_messages` 记录。该表通过 `consumer_id` 和 `message_id` 的联合主键判断重复。首次处理时，去重记录和参与事务的业务写入一起提交。业务处理触发事务回滚时，去重记录也会回滚。
+启用 `aha-spring-consumer-jdbc` 后，Aha Mica 在调用处理器前尝试插入 `received_messages` 记录。该表通过 `consumer_id` 和 `message_id` 的联合主键判断重复。首次处理时，去重记录和参与事务的业务写入一起提交。业务处理触发事务回滚时，去重记录也会回滚。
 
 同一逻辑订阅的应用实例共用一个订阅 ID，不同用途的处理器使用不同的 ID。HTTP 调用、支付和邮件等跨事务外部操作需要各自处理幂等，可以使用稳定的业务幂等键。
 
 同一聚合的事件使用相同的分区键。实际顺序取决于传输、分区策略和消费并发设置。部署变更需要兼容历史消息时，核对聚合类型、事件类型、订阅 ID 和中间件通道映射。
 
-实现入口见 [JDBC 去重器](../../et-event-consumer-jdbc/src/main/java/cool/et/mica/event/messaging/consumer/jdbc/SqlTableBasedDuplicateMessageDetector.java)。
+实现入口见 [JDBC 去重器](../../aha-event-consumer-jdbc/src/main/java/com/kitaha/mica/event/messaging/consumer/jdbc/SqlTableBasedDuplicateMessageDetector.java)。

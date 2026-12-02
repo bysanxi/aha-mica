@@ -1,10 +1,10 @@
-# ET Mica
+# Aha Mica
 
 English | [简体中文](README.zh-CN.md)
 
-ET Mica provides transactional messaging and domain events for Java and Spring Boot services. When a service commits a database update and then sends a message, it can fail between those two steps. Downstream services may never learn about the change, even though the original update succeeded.
+Aha Mica provides transactional messaging and domain events for Java and Spring Boot services. When a service commits a database update and then sends a message, it can fail between those two steps. Downstream services may never learn about the change, even though the original update succeeded.
 
-Mica uses the transactional outbox pattern to record the business update and its outgoing message in the same local database transaction. After commit, a standalone change data capture (CDC) service forwards the message to a broker. Subscribers can use JDBC deduplication to commit their local database updates and deduplication records in the same transaction.
+Aha Mica uses the transactional outbox pattern to record the business update and its outgoing message in the same local database transaction. After commit, a standalone change data capture (CDC) service forwards the message to a broker. Subscribers can use JDBC deduplication to commit their local database updates and deduplication records in the same transaction.
 
 Applications can send and receive messages over named channels or publish and subscribe to domain events by aggregate type. For example, an order service publishes an order confirmation event, a fulfillment service schedules shipment, and a query service updates its order view. Each service owns its data and processes the event in its own transaction.
 
@@ -29,7 +29,7 @@ flowchart LR
 
 1. The publisher updates its business tables and writes outgoing messages to the `message` table through JDBC in the same local transaction. A rollback undoes both writes.
 2. The change data capture (CDC) service reads committed messages and forwards them to the broker. The default setup polls MySQL and sends to Redis Streams. Readers are also available for the MySQL binary log and PostgreSQL write-ahead log (WAL).
-3. The subscriber dispatches messages by aggregate type and event type. A message can be delivered more than once. With JDBC deduplication, Mica records the subscriber ID and message ID in `received_messages`. The handler's database writes can share that transaction. External calls need their own idempotency safeguards.
+3. The subscriber dispatches messages by aggregate type and event type. A message can be delivered more than once. With JDBC deduplication, Aha Mica records the subscriber ID and message ID in `received_messages`. The handler's database writes can share that transaction. External calls need their own idempotency safeguards.
 
 Use `DomainEventPublisher` and `DomainEventDispatcher` for domain events. Use `MessageProducer` and `MessageConsumer` to send and receive messages directly.
 
@@ -37,7 +37,7 @@ Use `DomainEventPublisher` and `DomainEventDispatcher` for domain events. Use `M
 
 ### Build
 
-Mica builds independently using JDK 21, Maven, and Spring Boot 4.0.3. Its Maven `groupId` is `cool.et.mica`, and its current version is `1.0.0`.
+The `aha-mica` repository builds independently using JDK 21, Maven, and Spring Boot 4.0.3. Its BOM coordinate is `com.kitaha.mica:aha-mica:1.0.0`.
 
 Run these commands from the repository root.
 
@@ -48,31 +48,33 @@ mvn clean install
 
 Check that Maven reports JDK 21. The `install` phase puts the parent POM and modules into your local Maven repository so your applications can resolve them.
 
+When upgrading an existing application, update its Maven coordinates and Java imports to the names shown here. CDC now uses the application name `aha-event-cdc-service`. The default database is `aha_mica`. If an existing deployment moves to a different database, migrate its outbox, deduplication records, and CDC offsets before switching.
+
 ### Run the MySQL and Redis example
 
-1. Set up a MySQL instance and a Redis instance with Streams support. Create the `et_mica` development database and run the schema script in that database. The script's `message` table expects application-generated message IDs. [MySQL schema script](db/mysql/schema.sql)
+1. Set up a MySQL instance and a Redis instance with Streams support. Create the development database with `` CREATE DATABASE `aha_mica` `` and run the schema script in that database. The script's `message` table expects application-generated message IDs. [MySQL schema script](db/mysql/schema.sql)
 2. Configure the database and Redis connections in PowerShell. By default CDC connects to MySQL and Redis on localhost. The CDC database user needs read and update access to the outbox table.
 
 ```powershell
 $env:EVENT_DB_USER = 'eventuate'
 $env:EVENT_DB_PASSWORD = 'YOUR_DB_PASSWORD'
 $env:EVENT_REDIS_SERVERS = 'localhost:6379'
-java -jar et-event-cdc-service/target/et-event-cdc-service-1.0.0-exec.jar
+java -jar aha-event-cdc-service/target/aha-event-cdc-service-1.0.0-exec.jar
 ```
 
-`EVENT_DB_SCHEMA` sets the database name, and `EVENT_DB_URL` overrides the full JDBC URL. Set `EVENT_REDIS_PASSWORD` if Redis requires authentication. The default profiles are `Redis,EventuatePolling`. Check service health at `http://localhost:7000/actuator/health`. [Default CDC configuration](et-event-cdc-service/src/main/resources/application.properties)
+`EVENT_DB_SCHEMA` sets the database name, and `EVENT_DB_URL` overrides the full JDBC URL. Set `EVENT_REDIS_PASSWORD` if Redis requires authentication. The default profiles are `Redis,EventuatePolling`. Check service health at `http://localhost:7000/actuator/health`. [Default CDC configuration](aha-event-cdc-service/src/main/resources/application.properties)
 
-## Use Mica in a Spring Boot application
+## Use Aha Mica in a Spring Boot application
 
 This example uses the MySQL and Redis Streams instances set up above. Put the applicable connection settings in your application's `application.properties`.
 
 ```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/et_mica?serverTimezone=UTC
+spring.datasource.url=jdbc:mysql://localhost:3306/aha_mica?serverTimezone=UTC
 spring.datasource.username=eventuate
 spring.datasource.password=${EVENT_DB_PASSWORD}
 spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
 
-eventuate.database.schema=et_mica
+eventuate.database.schema=aha_mica
 eventuate.redis.servers=localhost:6379
 eventuate.redis.partitions=2
 ```
@@ -81,14 +83,14 @@ The subscriber and CDC must use the same Redis instance and partition count. If 
 
 ### Add the Maven dependencies
 
-Import Mica's dependency management and add the following dependencies to your application's POM.
+Import Aha Mica's dependency management and add the following dependencies to your application's POM.
 
 ```xml
 <dependencyManagement>
     <dependencies>
         <dependency>
-            <groupId>cool.et.mica</groupId>
-            <artifactId>et-mica</artifactId>
+            <groupId>com.kitaha.mica</groupId>
+            <artifactId>aha-mica</artifactId>
             <version>1.0.0</version>
             <type>pom</type>
             <scope>import</scope>
@@ -98,30 +100,30 @@ Import Mica's dependency management and add the following dependencies to your a
 
 <dependencies>
     <dependency>
-        <groupId>cool.et.mica</groupId>
-        <artifactId>et-spring-event-starter</artifactId>
+        <groupId>com.kitaha.mica</groupId>
+        <artifactId>aha-spring-event-starter</artifactId>
     </dependency>
     <dependency>
-        <groupId>cool.et.mica</groupId>
-        <artifactId>et-event-jdbc-redis</artifactId>
+        <groupId>com.kitaha.mica</groupId>
+        <artifactId>aha-event-jdbc-redis</artifactId>
     </dependency>
     <dependency>
-        <groupId>cool.et.mica</groupId>
-        <artifactId>et-spring-consumer-jdbc</artifactId>
+        <groupId>com.kitaha.mica</groupId>
+        <artifactId>aha-spring-consumer-jdbc</artifactId>
     </dependency>
 </dependencies>
 ```
 
-These dependencies let one application publish and subscribe. For a publish-only application, use `et-spring-event-publisher-starter` with `et-spring-producer-jdbc` and import the JDBC publisher with `@Import(TramMessageProducerJdbcConfiguration.class)`.
+These dependencies let one application publish and subscribe. For a publish-only application, use `aha-spring-event-publisher-starter` with `aha-spring-producer-jdbc` and import the JDBC publisher with `@Import(TramMessageProducerJdbcConfiguration.class)`.
 
 ### Publish a domain event
 
-Define an order confirmation event that implements `DomainEvent`. Share this definition between the publisher and subscriber. By default, Mica uses the fully qualified class name as the event type.
+Define an order confirmation event that implements `DomainEvent`. Share this definition between the publisher and subscriber. By default, Aha Mica uses the fully qualified class name as the event type.
 
 ```java
 package example.orders.events;
 
-import cool.et.mica.event.common.DomainEvent;
+import com.kitaha.mica.event.common.DomainEvent;
 
 public record OrderConfirmed(long orderId) implements DomainEvent {
 }
@@ -132,7 +134,7 @@ Update the order and publish the event within a Spring-managed transaction. The 
 ```java
 package example.orders;
 
-import cool.et.mica.event.publisher.DomainEventPublisher;
+import com.kitaha.mica.event.publisher.DomainEventPublisher;
 import example.orders.events.OrderConfirmed;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -170,10 +172,10 @@ Import the Redis transport configuration and register a `DomainEventDispatcher` 
 ```java
 package example.orders;
 
-import cool.et.mica.event.jdbcredis.TramJdbcRedisConfiguration;
-import cool.et.mica.event.subscriber.DomainEventDispatcher;
-import cool.et.mica.event.subscriber.DomainEventDispatcherFactory;
-import cool.et.mica.event.subscriber.DomainEventHandlersBuilder;
+import com.kitaha.mica.event.jdbcredis.TramJdbcRedisConfiguration;
+import com.kitaha.mica.event.subscriber.DomainEventDispatcher;
+import com.kitaha.mica.event.subscriber.DomainEventDispatcherFactory;
+import com.kitaha.mica.event.subscriber.DomainEventHandlersBuilder;
 import example.orders.events.OrderConfirmed;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -202,16 +204,16 @@ Call `OrderService.confirm(orderId)` for a development order in the `PENDING` st
 
 ## Main modules
 
-- `et-event` provides the domain event API and the publishing and subscription implementations. [`et-event`](et-event/)
-- `et-spring-event-starter` brings in the Spring Boot event publisher and subscriber starters. [`et-spring-event-starter`](et-spring-event-starter/)
-- `et-event-cdc-service` runs as a standalone CDC service. [`et-event-cdc-service`](et-event-cdc-service/)
-- The `et-messaging-*` modules implement broker adapters. The `et-event-jdbc-*` modules wire the JDBC publisher and the selected transport into the application.
+- `aha-event` provides the domain event API and the publishing and subscription implementations. [`aha-event`](aha-event/)
+- `aha-spring-event-starter` brings in the Spring Boot event publisher and subscriber starters. [`aha-spring-event-starter`](aha-spring-event-starter/)
+- `aha-event-cdc-service` runs as a standalone CDC service. [`aha-event-cdc-service`](aha-event-cdc-service/)
+- The `aha-messaging-*` modules implement broker adapters. The `aha-event-jdbc-*` modules wire the JDBC publisher and the selected transport into the application.
 
 CDC can use Redis, Kafka, RabbitMQ, ActiveMQ, or RocketMQ. The BESMQ modules retain their interfaces and currently return an unsupported-operation error for transport calls. [CDC deployment and configuration](docs/deployment/cdc.md)
 
 ## License
 
-ET Mica is licensed under the [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0) (Apache-2.0).
+Aha Mica is licensed under the [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0) (Apache-2.0).
 
 <details>
 <summary>Full license text</summary>
